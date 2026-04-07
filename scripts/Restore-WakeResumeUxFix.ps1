@@ -45,7 +45,7 @@ function Restore-RegistryValue {
     param(
         [Parameter(Mandatory = $true)][string]$Path,
         [Parameter(Mandatory = $true)][string]$Name,
-        [Parameter(Mandatory = $true)][hashtable]$SavedState
+        [Parameter(Mandatory = $true)]$SavedState
     )
 
     if ($SavedState.Exists) {
@@ -67,7 +67,7 @@ if (-not (Test-Path -LiteralPath $statePath)) {
     throw "Backup state file not found: $statePath"
 }
 
-$state = Get-Content -LiteralPath $statePath -Raw | ConvertFrom-Json -AsHashtable
+$state = Get-Content -LiteralPath $statePath -Raw | ConvertFrom-Json
 
 Restore-RegistryValue -Path $personalizationPolicyKey -Name "NoLockScreen" -SavedState $state.Policies.NoLockScreen
 Restore-RegistryValue -Path $systemPolicyKey -Name "DisableAcrylicBackgroundOnLogon" -SavedState $state.Policies.DisableAcrylicBackgroundOnLogon
